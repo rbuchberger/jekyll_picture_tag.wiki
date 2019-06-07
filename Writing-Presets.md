@@ -180,9 +180,9 @@ To use a multiplier based srcset, set `pixel_ratios` and `base_width`.
   * jp2
 
   Array (yml sequence) of the image formats you'd like to generate, in decreasing order
-  of preference. Browsers will render the first format they find and understand, so if you put jpg
-  before webp, your webp images will never be used. `original` does what you'd expect. To supply
-  webp, you must have an imagemagick webp delegate installed, described [here](#imagemagick).
+  of preference. Browsers will render the first format they find and understand, so **If you put jpg
+  before webp, your webp images will never be used**. `original` does what you'd expect. To supply
+  webp, you must have an imagemagick webp delegate installed.
 
 * **widths**
 
