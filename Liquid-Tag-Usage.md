@@ -2,10 +2,31 @@ The tag takes a mix of user input and pointers to configuration settings:
 
 `{% picture [preset] (source image) [alternate images] [attributes] %}`
 
+## Examples:
+
+`{% picture example.jpg %}`
+
+`{% picture thumbnail example.jpg %}`
+
+`{% picture blog_index {{ post.image }} --link {{ post.url }} %}`
+
+```
+{% picture 
+  hero 
+  example.jpg 
+  mobile: example_cropped.jpg 
+  --alt Happy Puppy 
+  --picture class="hero" 
+  --link /
+%}
+```
+
 Note the tag parser separates arguments by looking for some whitespace followed by `'--'`. If you
 need to set HTML attribute values which begin with `'--'`, either set them first
 (`class="--my-class"`) or using `_data/picture.yml` settings. `class="some-class
 --some-other-class"` will break things.  
+
+## Argument reference
 
 * **Preset**
 
@@ -19,7 +40,7 @@ need to set HTML attribute values which begin with `'--'`, either set them first
 
   *Format:* `(Image filename, relative to source setting in _config.yml)`
 
-  The base image that will be resized for your picture sources. Can be a jpeg, png, webp, or gif.
+  The base image that will be resized for your picture sources. Can be pretty much any raster image (as long as imagemagick understands it).
 
 * **Alternate images**
 
@@ -51,10 +72,17 @@ need to set HTML attribute values which begin with `'--'`, either set them first
 
     **Note**: Don't disable the `nomarkdown` global setting if you would like do this within markdown
     files and you are using Kramdown (Jekyll's default markdown parser.)
+  ##### `--alt`
+  
+  *Format:* `--alt (alt text)`
 
+  *Example:* `--alt Here is my alt text!`
+
+  Shortcut for `--img alt="..."`
+  
   ##### `--(element)`
 
-  *Format:* `--(picture|img|source|a|parent|alt) (Whatever HTML attributes you want)`
+  *Format:* `--(picture|img|source|a|parent) (Standard HTML attributes)`
 
   *Example:* `--img class="awesome-fade-in" id="coolio" --a data-awesomeness="11"`
 
@@ -65,13 +93,9 @@ need to set HTML attribute values which begin with `'--'`, either set them first
   * `source`
   * `a` (anchor tag)
   * `parent`
-  * `alt`
 
   `--parent` will be applied to the `<picture>` if present, otherwise the `<img>`; useful when using
     the `auto` output format.
-
-  `--alt` is a shortcut for `--img alt="..."`
-    *Example:* `--alt Here is my alt text!`
 
   ##### Old syntax
 
@@ -98,4 +122,4 @@ Line breaks and spaces are interchangeable, the following is perfectly acceptabl
 
 You can use liquid variables in a picture tag:
 
-`html {% picture {{ post.featured_image }} --alt Our Project %}`
+`{% picture {{ post.featured_image }} --alt Our Project %}`
