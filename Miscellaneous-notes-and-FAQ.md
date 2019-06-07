@@ -14,7 +14,7 @@ Jekyll Picture Tag creates resized versions of your images when you build the si
 caching system to speed up site compilation, and re-uses images as much as possible. Filenames
 take the following format:
 
-`(original filename without extension)_(width)by(height)_(source hash).(format)`
+`(original filename without extension)-(width)-(source hash).(appropriate extension)`
 
 Source hash is the first 5 characters of an md5 checksum of the source image.
 
@@ -27,5 +27,4 @@ generated` will result in a compiled site that contains resized images but not t
 that this will break source image linking, if you wish to enable it. (Can't link to images that
 aren't public!)
 
-The `output` directory is never deleted by Jekyll. You may want to manually clean it every once in a
-while to remove unused images.
+The `output` directory is never deleted by Jekyll. You may want to empty it once in awhile, to clear out unused images. 
