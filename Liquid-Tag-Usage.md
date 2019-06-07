@@ -2,6 +2,11 @@ The tag takes a mix of user input and pointers to configuration settings:
 
 `{% picture [preset] (source image) [alternate images] [attributes] %}`
 
+Note the tag parser separates arguments by looking for some whitespace followed by `'--'`. If you
+need to set HTML attribute values which begin with `'--'`, either set them first
+(`class="--my-class"`) or using `_data/picture.yml` settings. `class="some-class
+--some-other-class"` will break things.  
+
 ## Examples:
 
 `{% picture example.jpg %}`
@@ -20,11 +25,6 @@ The tag takes a mix of user input and pointers to configuration settings:
   --link /
 %}
 ```
-
-Note the tag parser separates arguments by looking for some whitespace followed by `'--'`. If you
-need to set HTML attribute values which begin with `'--'`, either set them first
-(`class="--my-class"`) or using `_data/picture.yml` settings. `class="some-class
---some-other-class"` will break things.  
 
 ## Argument reference
 
