@@ -1,5 +1,3 @@
-# Installation
-
 For now I don't have push access to RubyGems, meaning you have to point your gemfile at this git repo.
 If you don't you'll get an old, incompatible version. I'm working on fixing this; see issue [#120](https://github.com/rbuchberger/jekyll-picture-tag/issues/120)
 
