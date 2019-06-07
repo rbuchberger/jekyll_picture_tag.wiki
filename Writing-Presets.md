@@ -1,8 +1,7 @@
 Presets are stored in `_data/picture.yml`, to avoid cluttering `_config.yml`. You will have to
 create this file, and probably the `_data/` directory as well.
 
-All settings are optional, moderately sensible defaults have been implemented. A template can be
-found in the [example data file](examples/_data/picture.yml) in the examples directory.
+All settings are optional, moderately sensible defaults have been implemented.
 
 ## Required Knowledge
 
