@@ -161,7 +161,8 @@ To use a multiplier based srcset, set `pixel_ratios` and `base_width`.
     `data-sizes`. This allows you to use javascript for things like [lazy loading](https://github.com/verlok/lazyload)
   * `direct_url`: Generates an image and returns only its url. Uses `fallback_` properties (width
     and format)
-
+  * `naked_srcset`: Builds a srcset and nothing else (not even the surrounding quotes). Useful with libraries requiring more complex or customized markup. Note that the (image) `format` setting must still be an array, even if you can only give it one value.
+ 
 * **Image Formats**
 
   *Format:* `format: [format1, format2, (...)]`  
