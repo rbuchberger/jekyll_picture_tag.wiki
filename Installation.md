@@ -1,11 +1,8 @@
-For now I don't have push access to RubyGems, meaning you have to point your gemfile at this git repo.
-If you don't you'll get an old, incompatible version. I'm working on fixing this; see issue [#120](https://github.com/rbuchberger/jekyll-picture-tag/issues/120)
-
-1. Add `jekyll-picture-tag` to your Gemfile in the `:jekyll_plugins` group:
+1. Add `jekyll_picture_tag` to your Gemfile in the `:jekyll_plugins` group:
 
 ```ruby
 group :jekyll_plugins do
-  gem 'jekyll-picture-tag', git: 'https://github.com/rbuchberger/jekyll-picture-tag/'
+  gem 'jekyll_picture_tag'
 end
 ```
 
@@ -28,4 +25,3 @@ You should see something like this:
 
 If you get a 'command not found' error, you'll need to install it. Most package managers
 know about it, otherwise it can be downloaded [here](https://imagemagick.org/script/download.php).
-
