@@ -62,7 +62,7 @@ picture:
   Whether to use relative (`/generated/test(...).jpg`) or absolute
   (`https://example.com/generated/test(...).jpg`) urls in your src and srcset attributes.
 
-  * **Use a CDN Url**
+* **Use a CDN Url**
 
     *Format:* `cdn_url: (url)`
 
@@ -73,7 +73,7 @@ picture:
     Use for images that are hosted at a different domain or subdomain than the Jekyll site root. Overrides
     `relative_url`. Keep reading, the next option is important.
 
-  * **CDN build environments**
+* **CDN build environments**
 
     *Format:* `cdn_environments: (array of strings)`
 
@@ -98,23 +98,6 @@ picture:
   *Default*: `true`
 
   Whether or not to surround j-p-t's output with a `{::nomarkdown}..{:/nomarkdown}` block when called
-  from within a markdown file. This one requires some explanation, but you can probably just leave
-  it enabled.
+  from within a markdown file. 
 
-  Under certain circumstances, Kramdown (Jekyll's default markdown parser) will get confused by HTML
-  and will subsequently butcher it. One instance is when you wrap a block level element (such as a
-  `<picture>`) within a span level element (such as an anchor tag). This flag fixes that issue.
-
-  You should disable this if one of the following applies:
-    * You have changed the markdown parser to something other than kramdown.
-    * You will never wrap your images with links within a markdown file, and it's important that
-      your generated markup is pretty.
-    * It's causing issues. If you're seeing stray `{::nomarkdown}` or garbled HTML, try disabling
-      this and in either case please file a bug report!
-
-  Kramdown is finicky about when it will or won't listen to the `nomarkdown` option, depending on the
-  line breaks before, after, and within the block. The most general solution I've found is to remove
-  all line breaks from j-p-t's output, giving the whole shebang on one line. It makes for ugly markup,
-  but it's pretty much only ever seen by the browser anyway. If you know a better way to accomplish
-  this, I'm all ears!
-
+  This setting is overridden by the same setting in a preset. See [this wiki page](https://github.com/rbuchberger/jekyll_picture_tag/wiki/Extra-%7B::nomarkdown%7D-tags-or-mangled-html%3F) for more detailed information. 
