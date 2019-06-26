@@ -344,5 +344,15 @@ To use a multiplier based srcset, set `pixel_ratios` and `base_width`.
     *Default:* `false`
 
   Surround image with a link to the original source file. Your source image directory must
-  be published as part of the compiled site. The same caveats apply as the `--url` flag: don't
-  disable `nomarkdown` if you'll be using this from within a kramdown parsed markdown file.
+  be published as part of the compiled site.
+
+* **Nomarkdown override**
+   
+    *Format:* `nomarkdown: (true|false)`
+
+    *Example:* `nomarkdown: false`
+
+    *Default:* `nil`
+
+  Hard setting for `{::nomarkdown}` tags, overrides both autodetection and the global setting in `_config.yml`. See [this wiki page](https://github.com/rbuchberger/jekyll_picture_tag/wiki/Extra-%7B::nomarkdown%7D-tags-or-mangled-html%3F) for a detailed explanation. 
+
