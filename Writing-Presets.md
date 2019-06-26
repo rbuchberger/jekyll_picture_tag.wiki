@@ -130,7 +130,7 @@ There are 2 srcset formats, one based on providing widths, the other based on pr
 Width based srcsets look like this: `srcset="img.jpg 600w, img2.jpg 800w, img3.jpg 1000w"`. The
 `(number)w` tells the browser how wide that image file is. Browsers are smart, they know their
 device's pixel ratio, so in combination with the sizes attribute (if given, otherwise it assumes the
-image will be 100vw) they can select the best-fitting image for the space it will fill on the screen.
+image will be 100vw) they can select the best-fitting image for the space it will fill on the screen. This is generally the one you want to use.
 
 Multiplier based srcsets look like this: `srcset="img.jpg 1x, img2.jpg 1.5x, img3.jpg 3x"`. The
 browser is less smart here; it looks at its own device's pixel ratio, compares it to the given
@@ -218,26 +218,34 @@ To use a multiplier based srcset, set `pixel_ratios` and `base_width`.
   image. You can specify sets of widths to associate with given media queries. If not specified,
   will use `widths` setting.
 
-* **Fallback Image**
+* **Fallback Width**
 
-    *Format:* `fallback_width: (integer)`
-              `fallback_format: (format)`
+    *Format:* `fallback_width: (integer)`             
 
     *Example:* `fallback_width: 800`
-               `fallback_format: jpg`
 
-    *Default*: `800` and `original`
+    *Default*: `800`
 
-  Properties of the fallback image, format and width.
+  Width of the fallback image.
+
+* **Fallback Image**
+
+    *Format:*  `fallback_format: (format)`
+
+    *Example:* `fallback_format: jpg`
+
+    *Default*: `original`
+
+  Format of the fallback image
 
 * **Sizes**
 
     *Format:*
     ```yml
     sizes:
-      (media query): (CSS dimension)
-      (media query): (CSS dimension)
-      (media query): (CSS dimension)
+      (media preset): (CSS dimension)
+      (media preset): (CSS dimension)
+      (media preset): (CSS dimension)
       (...)
     ```
 
@@ -253,12 +261,15 @@ To use a multiplier based srcset, set `pixel_ratios` and `base_width`.
   image will be (on the screen) when a given media query is true. CSS dimensions can be given in
   `px`, `em`, or `vw`. To be used along with a width based srcset.
 
+  Provide these in order of most restrictive to least restrictive. The browser will choose the 
+  first one with an applicable media query.
+
   You don't have to provide a sizes attribute at all. If you don't, the browser will assume the
   image is 100% the width of the viewport.
 
   The same sizes attribute is used for every source tag in a given picture tag. This causes some
-  redundant markup, specifying sizes for situations when an image will never be rendered, but it
-  simplifies configuration greatly.
+  redundant markup, specifying sizes for situations when an image will never be rendered, but it 
+  keeps things a bit simpler.
 
 * **Size**
 
