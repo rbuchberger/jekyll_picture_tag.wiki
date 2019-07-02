@@ -51,6 +51,16 @@ picture:
   smaller than one of the sizes in your preset. (Note that Jekyll Picture Tag will never resize an
   image to be larger than its source). Set this value to `true`, and these warnings will not be shown.
 
+* **Continue build with missing source images**
+
+    *Format:* `ignore_missing_images: (boolean|environment name|array of environments)`
+
+    *Example:* `ignore_missing_images: [development, testing]`
+
+    *Default:* `false`
+
+  Normally, JPT will raise an error if a source image is missing, causing the entire site build to fail. This setting allows you to bypass this behavior and continue the build, either for certain build environments or all the time. I highly encourage you to set this to `development`, and set the jekyll build environment to `production` when you build for production so you don't shoot yourself in the foot (publish a site with broken images). You can read more about Jekyll environments [here](https://jekyllrb.com/docs/configuration/environments/).
+  
 * **Use Relative Urls**
 
     *Format:* `relative_url: (true|false)`
